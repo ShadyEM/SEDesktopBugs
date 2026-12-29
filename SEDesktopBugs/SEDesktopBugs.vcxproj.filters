@@ -1,0 +1,299 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="data" />
+    <Filter Include="header" />
+    <Filter Include="header\App" />
+    <Filter Include="header\Core" />
+    <Filter Include="header\Desktop" />
+    <Filter Include="header\Modes" />
+    <Filter Include="source" />
+    <Filter Include="source\App" />
+    <Filter Include="source\Desktop" />
+    <Filter Include="source\Modes" />
+    <Filter Include="header\Sound" />
+    <Filter Include="platform" />
+    <Filter Include="platform\windows" />
+    <Filter Include="platform\windows\header" />
+    <Filter Include="platform\windows\header\App" />
+    <Filter Include="platform\windows\header\Desktop" />
+    <Filter Include="platform\windows\header\Sound" />
+    <Filter Include="platform\windows\source" />
+    <Filter Include="platform\windows\source\App" />
+    <Filter Include="platform\windows\source\Desktop" />
+    <Filter Include="platform\windows\source\Sound" />
+    <Filter Include="source\Sound" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="header\App\SEBugs.h">
+      <Filter>header\App</Filter>
+    </ClInclude>
+    <ClInclude Include="header\App\SEBugsThread.h">
+      <Filter>header\App</Filter>
+    </ClInclude>
+    <ClInclude Include="header\App\SECreatureTexts.h">
+      <Filter>header\App</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\windows\header\App\SEMainWindow.h">
+      <Filter>platform\windows\header\App</Filter>
+    </ClInclude>
+    <ClInclude Include="header\App\SEPreview.h">
+      <Filter>header\App</Filter>
+    </ClInclude>
+    <ClInclude Include="header\App\SESettingsStore.h">
+      <Filter>header\App</Filter>
+    </ClInclude>
+    <ClInclude Include="header\App\SESettingsValues.h">
+      <Filter>header\App</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Core\SERandom.h">
+      <Filter>header\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Core\SERect.h">
+      <Filter>header\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Core\SETypes.h">
+      <Filter>header\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Desktop\SEActiveWindow.h">
+      <Filter>header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Desktop\SEBodySprite.h">
+      <Filter>header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Desktop\SECanvas.h">
+      <Filter>header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\windows\header\Desktop\SEDesktop.h">
+      <Filter>platform\windows\header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\windows\header\Desktop\SEDesktopCapture.h">
+      <Filter>platform\windows\header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Desktop\SEDesktopPixels.h">
+      <Filter>header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Desktop\SEFilm.h">
+      <Filter>header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Desktop\SEMouseInput.h">
+      <Filter>header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Desktop\SEShading.h">
+      <Filter>header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Desktop\SESolid.h">
+      <Filter>header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEAnt.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEAntColony.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEAntSpecies.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEBodySprites.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEBugsSettings.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SECockroach.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SECockroachSpecies.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SECracks.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SECrawler.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SECrawlerMode.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SECreatureTools.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SECrowd.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEFly.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEFlySpecies.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEFlySwarm.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEHunt.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SELegs.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SELiquid.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEMode.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SESpider.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SESpiderSpecies.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SETogether.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEToolShapes.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEToolbox.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEWing.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Sound\SEPlaySoundDesc.h">
+      <Filter>header\Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Sound\SESoundMaker.h">
+      <Filter>header\Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\windows\header\Sound\SESounds.h">
+      <Filter>platform\windows\header\Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="data\SEVersion.h">
+      <Filter>data</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="source\App\SEBugs.cpp">
+      <Filter>source\App</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\windows\source\App\SEBugsThread.cpp">
+      <Filter>platform\windows\source\App</Filter>
+    </ClCompile>
+    <ClCompile Include="source\App\SECreatureTexts.cpp">
+      <Filter>source\App</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\windows\source\App\SEMainWindow.cpp">
+      <Filter>platform\windows\source\App</Filter>
+    </ClCompile>
+    <ClCompile Include="source\App\SEPreview.cpp">
+      <Filter>source\App</Filter>
+    </ClCompile>
+    <ClCompile Include="source\App\SESettingsStore.cpp">
+      <Filter>source\App</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\windows\source\App\SESettingsValues.cpp">
+      <Filter>platform\windows\source\App</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Desktop\SEBodySprite.cpp">
+      <Filter>source\Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Desktop\SECanvas.cpp">
+      <Filter>source\Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\windows\source\Desktop\SEDesktop.cpp">
+      <Filter>platform\windows\source\Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\windows\source\Desktop\SEDesktopCapture.cpp">
+      <Filter>platform\windows\source\Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Desktop\SEDesktopPixels.cpp">
+      <Filter>source\Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Desktop\SEFilm.cpp">
+      <Filter>source\Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Desktop\SESolid.cpp">
+      <Filter>source\Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\windows\source\Main.cpp">
+      <Filter>platform\windows\source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SEAnt.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SEAntColony.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SEAntSpecies.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SECockroach.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SECockroachSpecies.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SECracks.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SECrawler.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SECreatureTools.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SECrowd.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SEFly.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SEFlySpecies.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SEFlySwarm.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SELegs.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SELiquid.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SESpider.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SESpiderSpecies.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SETogether.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SEToolShapes.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SEToolbox.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SEWing.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sound\SESoundMaker.cpp">
+      <Filter>source\Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\windows\source\Sound\SESounds.cpp">
+      <Filter>platform\windows\source\Sound</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="data\SEDesktopBugs.rc">
+      <Filter>data</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="data\SEDesktopBugs.ico">
+      <Filter>data</Filter>
+    </Image>
+  </ItemGroup>
+</Project>

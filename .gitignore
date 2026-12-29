@@ -1,0 +1,30 @@
+# Build output
+x64/
+*.obj
+*.pdb
+*.ilk
+*.log
+*.tlog
+
+# Visual Studio, per user
+.vs/
+*.user
+*.suo
+*.aps
+*.VC.db
+*.VC.opendb
+ipch/
+
+# VS Code and Claude Code, per user
+.vscode/
+.claude/settings.local.json
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# CMake
+build/
+
+# macOS
+.DS_Store

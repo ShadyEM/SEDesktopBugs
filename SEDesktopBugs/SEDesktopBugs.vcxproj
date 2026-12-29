@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{7B1E6C52-3F0A-4D0B-9C55-2A6D0E8F41A7}</ProjectGuid>
+    <RootNamespace>SEDesktopBugs</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <WholeProgramOptimization Condition="'$(Configuration)'=='Release'">true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)x64\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)x64\$(Configuration)\obj\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <AdditionalIncludeDirectories>$(ProjectDir)platform\windows\header;$(ProjectDir)header;$(ProjectDir)data;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;dcomp.lib;dwmapi.lib;comctl32.lib;comdlg32.lib;ole32.lib;xaudio2.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="header\App\SEBugs.h" />
+    <ClInclude Include="header\App\SEBugsThread.h" />
+    <ClInclude Include="header\App\SECreatureTexts.h" />
+    <ClInclude Include="platform\windows\header\App\SEMainWindow.h" />
+    <ClInclude Include="header\App\SEPreview.h" />
+    <ClInclude Include="header\App\SESettingsStore.h" />
+    <ClInclude Include="header\App\SESettingsValues.h" />
+    <ClInclude Include="header\Core\SERandom.h" />
+    <ClInclude Include="header\Core\SERect.h" />
+    <ClInclude Include="header\Core\SETypes.h" />
+    <ClInclude Include="header\Desktop\SEActiveWindow.h" />
+    <ClInclude Include="header\Desktop\SEBodySprite.h" />
+    <ClInclude Include="header\Desktop\SECanvas.h" />
+    <ClInclude Include="platform\windows\header\Desktop\SEDesktop.h" />
+    <ClInclude Include="platform\windows\header\Desktop\SEDesktopCapture.h" />
+    <ClInclude Include="header\Desktop\SEDesktopPixels.h" />
+    <ClInclude Include="header\Desktop\SEFilm.h" />
+    <ClInclude Include="header\Desktop\SEMouseInput.h" />
+    <ClInclude Include="header\Desktop\SEShading.h" />
+    <ClInclude Include="header\Desktop\SESolid.h" />
+    <ClInclude Include="header\Modes\SEAnt.h" />
+    <ClInclude Include="header\Modes\SEAntColony.h" />
+    <ClInclude Include="header\Modes\SEAntSpecies.h" />
+    <ClInclude Include="header\Modes\SEBodySprites.h" />
+    <ClInclude Include="header\Modes\SEBugsSettings.h" />
+    <ClInclude Include="header\Modes\SECockroach.h" />
+    <ClInclude Include="header\Modes\SECockroachSpecies.h" />
+    <ClInclude Include="header\Modes\SECracks.h" />
+    <ClInclude Include="header\Modes\SECrawler.h" />
+    <ClInclude Include="header\Modes\SECrawlerMode.h" />
+    <ClInclude Include="header\Modes\SECreatureTools.h" />
+    <ClInclude Include="header\Modes\SECrowd.h" />
+    <ClInclude Include="header\Modes\SEFly.h" />
+    <ClInclude Include="header\Modes\SEFlySpecies.h" />
+    <ClInclude Include="header\Modes\SEFlySwarm.h" />
+    <ClInclude Include="header\Modes\SEHunt.h" />
+    <ClInclude Include="header\Modes\SELegs.h" />
+    <ClInclude Include="header\Modes\SELiquid.h" />
+    <ClInclude Include="header\Modes\SEMode.h" />
+    <ClInclude Include="header\Modes\SESpider.h" />
+    <ClInclude Include="header\Modes\SESpiderSpecies.h" />
+    <ClInclude Include="header\Modes\SETogether.h" />
+    <ClInclude Include="header\Modes\SEToolShapes.h" />
+    <ClInclude Include="header\Modes\SEToolbox.h" />
+    <ClInclude Include="header\Modes\SEWing.h" />
+    <ClInclude Include="header\Sound\SEPlaySoundDesc.h" />
+    <ClInclude Include="header\Sound\SESoundMaker.h" />
+    <ClInclude Include="platform\windows\header\Sound\SESounds.h" />
+    <ClInclude Include="data\SEVersion.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="source\App\SEBugs.cpp" />
+    <ClCompile Include="platform\windows\source\App\SEBugsThread.cpp" />
+    <ClCompile Include="source\App\SECreatureTexts.cpp" />
+    <ClCompile Include="platform\windows\source\App\SEMainWindow.cpp" />
+    <ClCompile Include="source\App\SEPreview.cpp" />
+    <ClCompile Include="source\App\SESettingsStore.cpp" />
+    <ClCompile Include="platform\windows\source\App\SESettingsValues.cpp" />
+    <ClCompile Include="source\Desktop\SEBodySprite.cpp" />
+    <ClCompile Include="source\Desktop\SECanvas.cpp" />
+    <ClCompile Include="platform\windows\source\Desktop\SEDesktop.cpp" />
+    <ClCompile Include="platform\windows\source\Desktop\SEDesktopCapture.cpp" />
+    <ClCompile Include="source\Desktop\SEDesktopPixels.cpp" />
+    <ClCompile Include="source\Desktop\SEFilm.cpp" />
+    <ClCompile Include="source\Desktop\SESolid.cpp" />
+    <ClCompile Include="platform\windows\source\Main.cpp" />
+    <ClCompile Include="source\Modes\SEAnt.cpp" />
+    <ClCompile Include="source\Modes\SEAntColony.cpp" />
+    <ClCompile Include="source\Modes\SEAntSpecies.cpp" />
+    <ClCompile Include="source\Modes\SECockroach.cpp" />
+    <ClCompile Include="source\Modes\SECockroachSpecies.cpp" />
+    <ClCompile Include="source\Modes\SECracks.cpp" />
+    <ClCompile Include="source\Modes\SECrawler.cpp" />
+    <ClCompile Include="source\Modes\SECreatureTools.cpp" />
+    <ClCompile Include="source\Modes\SECrowd.cpp" />
+    <ClCompile Include="source\Modes\SEFly.cpp" />
+    <ClCompile Include="source\Modes\SEFlySpecies.cpp" />
+    <ClCompile Include="source\Modes\SEFlySwarm.cpp" />
+    <ClCompile Include="source\Modes\SELegs.cpp" />
+    <ClCompile Include="source\Modes\SELiquid.cpp" />
+    <ClCompile Include="source\Modes\SESpider.cpp" />
+    <ClCompile Include="source\Modes\SESpiderSpecies.cpp" />
+    <ClCompile Include="source\Modes\SETogether.cpp" />
+    <ClCompile Include="source\Modes\SEToolShapes.cpp" />
+    <ClCompile Include="source\Modes\SEToolbox.cpp" />
+    <ClCompile Include="source\Modes\SEWing.cpp" />
+    <ClCompile Include="source\Sound\SESoundMaker.cpp" />
+    <ClCompile Include="platform\windows\source\Sound\SESounds.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="data\SEDesktopBugs.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="data\SEDesktopBugs.ico" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
