@@ -1,5 +1,9 @@
 # SE Desktop Bugs
 
+[![A laptop with spiders, cockroaches and ants all over its cracked screen, and a hammer coming down on them](https://split-e.net/images/og-desktopbugs.jpg)](https://split-e.net/desktopbugs/)
+
+**[Try it in your browser, and watch the trailer](https://split-e.net/desktopbugs/)**: these bugs and tools, on a 3D laptop drawn live.
+
 Creepy things that happen on top of your desktop, on Windows, Mac and Linux. Clicks go straight through
 them until you grab a tool, and nothing on the desktop is really changed. It is free and open source:
 take the code and play with it.
@@ -29,12 +33,12 @@ Everything makes a noise. The Sound slider sets how loud, and 0 turns it off.
 
 Everything is on the [latest release](https://github.com/ShadyEM/SEDesktopBugs/releases/latest) page.
 
-- **Windows 10 (2004 or newer) and 11 (64-bit):** `SEDesktopBugs-0.5.0-windows-x64.exe`. Open it; there is nothing to install.
+- **Windows 10 (2004 or newer) and 11 (64-bit):** `SEDesktopBugs-windows-x64.exe`. Open it; there is nothing to install.
   It is not signed, so Windows may show "Windows protected your PC". Press **More info**, then **Run anyway**.
-- **macOS 13 or later, Apple silicon and Intel:** `SEDesktopBugs-0.5.0-mac.zip`. Unpack it and open the app.
+- **macOS 13 or later, Apple silicon and Intel:** `SEDesktopBugs-mac.zip`. Unpack it and open the app.
   It is not notarized, so macOS blocks it the first time. Then go to System Settings, Privacy & Security, and
   press **Open Anyway**. It also asks for permission to record the screen, which is how the bugs see your desktop.
-- **Linux (64-bit PC):** `SEDesktopBugs-0.5.0-linux-x86_64.tar.gz`. Unpack it and run the program in it. It needs an
+- **Linux (64-bit PC):** `SEDesktopBugs-linux-x86_64.tar.gz`. Unpack it and run the program in it. It needs an
   X11 session with a compositor, GTK 3 and glibc 2.38 or newer, such as Ubuntu 24.04 with "Ubuntu on Xorg".
 
 ## Using it
