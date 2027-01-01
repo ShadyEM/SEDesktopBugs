@@ -68,6 +68,11 @@ void SESettingsStore::Load( SEBugsSettings* _pSettings )
 	SESettingsStoreTools::Transfer( _pSettings, false );
 	_pSettings->m_bShowInScreenshots = SESettingsValues::Read( L"ShowInScreenshots", 0 ) != 0;
 	_pSettings->m_iVolume = std::clamp( SESettingsValues::Read( L"Volume", _pSettings->m_iVolume ), 0, 100 );
+	SEMaterialSettings* pMaterial = &_pSettings->m_Material;
+	pMaterial->m_bOn = SESettingsValues::Read( L"MaterialOn", pMaterial->m_bOn ) != 0;
+	pMaterial->m_iMaterial = std::clamp( SESettingsValues::Read( L"Material", pMaterial->m_iMaterial ), 0, eSEDesktopMaterial_Count - 1 );
+	pMaterial->m_iStrength = std::clamp( SESettingsValues::Read( L"MaterialStrength", pMaterial->m_iStrength ), 0, 100 );
+	pMaterial->m_bMouseLight = SESettingsValues::Read( L"MaterialMouseLight", pMaterial->m_bMouseLight ) != 0;
 }
 
 void SESettingsStore::Save( const SEBugsSettings* _pSettings )
@@ -76,6 +81,10 @@ void SESettingsStore::Save( const SEBugsSettings* _pSettings )
 	SESettingsStoreTools::Transfer( &Copy, true );
 	SESettingsValues::Write( L"ShowInScreenshots", _pSettings->m_bShowInScreenshots );
 	SESettingsValues::Write( L"Volume", _pSettings->m_iVolume );
+	SESettingsValues::Write( L"MaterialOn", _pSettings->m_Material.m_bOn );
+	SESettingsValues::Write( L"Material", _pSettings->m_Material.m_iMaterial );
+	SESettingsValues::Write( L"MaterialStrength", _pSettings->m_Material.m_iStrength );
+	SESettingsValues::Write( L"MaterialMouseLight", _pSettings->m_Material.m_bMouseLight );
 }
 
 bool SESettingsStore::WasRunning()

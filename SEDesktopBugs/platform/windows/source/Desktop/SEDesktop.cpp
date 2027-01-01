@@ -48,7 +48,10 @@ void SEDesktop::Shutdown()
 	m_pVisual.Reset();
 	m_pTarget.Reset();
 	m_pComposition.Reset();
+	m_pCanvasView.Reset();
 	m_pCanvasTexture.Reset();
+	m_bMaterial = false;
+	m_bShaded = false;
 	m_pSwapChain.Reset();
 	m_pContext.Reset();
 	m_pDevice.Reset();
@@ -156,6 +159,9 @@ bool SEDesktop::CreateSwapChain()
 	TextureDesc.Usage = D3D11_USAGE_DEFAULT;
 	TextureDesc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
 	return SUCCEEDED( m_pDevice->CreateTexture2D( &TextureDesc, nullptr, &m_pCanvasTexture ) )
+		&& SUCCEEDED( m_pDevice->CreateShaderResourceView( m_pCanvasTexture.Get(), nullptr, &m_pCanvasView ) )
+		&& m_MaterialPass.Initialize( m_pDevice.Get() )
+		&& m_ToyPass.Initialize( m_pDevice.Get() )
 		&& SUCCEEDED( DCompositionCreateDevice( pDxgiDevice.Get(), IID_PPV_ARGS( &m_pComposition ) ) )
 		&& SUCCEEDED( m_pComposition->CreateTargetForHwnd( m_hWnd, TRUE, &m_pTarget ) )
 		&& SUCCEEDED( m_pComposition->CreateVisual( &m_pVisual ) )
@@ -166,7 +172,10 @@ bool SEDesktop::CreateSwapChain()
 
 void SEDesktop::BeginFrame()
 {
-	m_Capture.Update();
+	if ( !m_bMaterial )
+	{
+		m_Capture.Update();
+	}
 	m_Canvas.BeginFrame();
 
 	// the taskbar raises itself above other topmost windows whenever it is used
@@ -185,8 +194,19 @@ bool SEDesktop::EndFrame()
 		return false;
 	}
 
-	m_Canvas.CollectDirtyRects( &m_DirtyRects );
-	if ( m_DirtyRects.empty() )
+	const bool bDrawn = UploadCanvas();
+	const SEVec2 vCursor = GetCursor();
+	if ( m_bMaterial )
+	{
+		// as late as can be, so that the picture is as new as can be
+		m_Capture.Update();
+	}
+	// without a picture the desktop shows through as it is, instead of standing still
+	ID3D11ShaderResourceView* pLive = m_bMaterial ? m_Capture.GetLiveView() : nullptr;
+	const bool bShade = pLive != nullptr;
+	const bool bLightMoved = m_Material.m_bMouseLight && ( vCursor.x != m_vShadedCursor.x || vCursor.y != m_vShadedCursor.y );
+	const bool bShadeAgain = bShade && ( m_pWater != nullptr || m_bMaterialChanged || bLightMoved || m_uiShadedVersion != m_Capture.GetLiveVersion() );
+	if ( !bDrawn && !bShadeAgain && bShade == m_bShaded )
 	{
 		if ( FAILED( DwmFlush() ) )
 		{
@@ -195,22 +215,50 @@ bool SEDesktop::EndFrame()
 		return true;
 	}
 
-	const UINT uiPitch = m_Canvas.GetWidth() * sizeof( uint32 );
-	for ( const RECT& Rect : m_DirtyRects )
-	{
-		const D3D11_BOX Box = { static_cast<UINT>( Rect.left ), static_cast<UINT>( Rect.top ), 0,
-			static_cast<UINT>( Rect.right ), static_cast<UINT>( Rect.bottom ), 1 };
-		const uint32* pSource = m_Canvas.GetPixels() + static_cast<size_t>( Rect.top ) * m_Canvas.GetWidth() + Rect.left;
-		m_pContext->UpdateSubresource( m_pCanvasTexture.Get(), 0, &Box, pSource, uiPitch, 0 );
-	}
-
 	Microsoft::WRL::ComPtr<ID3D11Texture2D> pBackBuffer;
 	if ( FAILED( m_pSwapChain->GetBuffer( 0, IID_PPV_ARGS( &pBackBuffer ) ) ) )
 	{
 		return false;
 	}
-	m_pContext->CopyResource( pBackBuffer.Get(), m_pCanvasTexture.Get() );
-	const HRESULT hResult = m_pSwapChain->Present( m_uiRefreshesPerFrame, 0 );
+	m_bShaded = bShade;
+	if ( bShade )
+	{
+		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> pTarget;
+		if ( FAILED( m_pDevice->CreateRenderTargetView( pBackBuffer.Get(), nullptr, &pTarget ) ) )
+		{
+			return false;
+		}
+		SEDrawMaterialDesc Draw;
+		Draw.m_pTarget = pTarget.Get();
+		Draw.m_pDesktop = pLive;
+		Draw.m_pCanvas = m_pCanvasView.Get();
+		Draw.m_Settings = m_Material;
+		Draw.m_pWater = m_pWater;
+		Draw.m_vCursor = vCursor;
+		Draw.m_fWidth = static_cast<float>( m_Canvas.GetWidth() );
+		Draw.m_fHeight = static_cast<float>( m_Canvas.GetHeight() );
+		Draw.m_fDpiScale = m_fDpiScale;
+		m_MaterialPass.Draw( m_pContext.Get(), &Draw );
+		if ( m_pWater != nullptr && m_pToys != nullptr )
+		{
+			SEDrawToysDesc Toys;
+			Toys.m_pTarget = pTarget.Get();
+			Toys.m_pCanvas = m_pCanvasView.Get();
+			Toys.m_pToys = m_pToys;
+			Toys.m_fWidth = Draw.m_fWidth;
+			Toys.m_fHeight = Draw.m_fHeight;
+			m_ToyPass.Draw( m_pContext.Get(), &Toys );
+		}
+		m_bMaterialChanged = false;
+		m_uiShadedVersion = m_Capture.GetLiveVersion();
+		m_vShadedCursor = vCursor;
+	}
+	else
+	{
+		m_pContext->CopyResource( pBackBuffer.Get(), m_pCanvasTexture.Get() );
+	}
+	// a desktop that lags is worse than the work of every refresh
+	const HRESULT hResult = m_pSwapChain->Present( bShade ? 1 : m_uiRefreshesPerFrame, 0 );
 	if ( hResult == DXGI_STATUS_OCCLUDED )
 	{
 		// Present stops waiting for the monitor while it is off
@@ -219,12 +267,55 @@ bool SEDesktop::EndFrame()
 	return SUCCEEDED( hResult );
 }
 
+bool SEDesktop::UploadCanvas()
+{
+	m_Canvas.CollectDirtyRects( &m_DirtyRects );
+	const UINT uiPitch = m_Canvas.GetWidth() * sizeof( uint32 );
+	for ( const RECT& Rect : m_DirtyRects )
+	{
+		const D3D11_BOX Box = { static_cast<UINT>( Rect.left ), static_cast<UINT>( Rect.top ), 0,
+			static_cast<UINT>( Rect.right ), static_cast<UINT>( Rect.bottom ), 1 };
+		const uint32* pSource = m_Canvas.GetPixels() + static_cast<size_t>( Rect.top ) * m_Canvas.GetWidth() + Rect.left;
+		m_pContext->UpdateSubresource( m_pCanvasTexture.Get(), 0, &Box, pSource, uiPitch, 0 );
+	}
+	return !m_DirtyRects.empty();
+}
+
 void SEDesktop::SetRecordable( bool _bRecordable )
 {
 	m_bRecordable = _bRecordable;
+	UpdateAffinity();
+}
+
+void SEDesktop::UpdateAffinity()
+{
 	if ( m_hWnd != nullptr )
 	{
-		SetWindowDisplayAffinity( m_hWnd, _bRecordable ? WDA_NONE : WDA_EXCLUDEFROMCAPTURE );
+		SetWindowDisplayAffinity( m_hWnd, m_bRecordable && !m_bMaterial ? WDA_NONE : WDA_EXCLUDEFROMCAPTURE );
+	}
+}
+
+void SEDesktop::SetMaterial( const SEMaterialSettings* _pMaterial )
+{
+	m_bMaterialChanged = m_bMaterialChanged || _pMaterial->m_iMaterial != m_Material.m_iMaterial || _pMaterial->m_iStrength != m_Material.m_iStrength
+		|| _pMaterial->m_bMouseLight != m_Material.m_bMouseLight;
+	m_Material = *_pMaterial;
+	const bool bMaterial = m_Material.m_bOn;
+	if ( bMaterial == m_bMaterial )
+	{
+		return;
+	}
+	m_bMaterial = bMaterial;
+	UpdateAffinity();
+	DWORD uiAffinity = WDA_NONE;
+	// if the capture saw the material, it would be put on the material again and again
+	const bool bHidden = GetWindowDisplayAffinity( m_hWnd, &uiAffinity ) && uiAffinity == WDA_EXCLUDEFROMCAPTURE;
+	m_Capture.SetLive( bMaterial && bHidden );
+	Microsoft::WRL::ComPtr<IDXGIDevice1> pDxgiDevice;
+	if ( SUCCEEDED( m_pDevice.As( &pDxgiDevice ) ) )
+	{
+		// frames that wait in line would each make the desktop lag by one more; 0 is the usual number
+		pDxgiDevice->SetMaximumFrameLatency( bMaterial ? 1 : 0 );
 	}
 }
 

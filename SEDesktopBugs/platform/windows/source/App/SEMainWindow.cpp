@@ -46,6 +46,12 @@ namespace SEMainWindowConstants
 		eSEControl_Hammer,
 		eSEControl_Drill,
 		eSEControl_Racket,
+		eSEControl_Material,
+		/// in the window; the one in the tray menu is eSEControl_SwitchMaterial
+		eSEControl_MaterialOn,
+		eSEControl_SwitchMaterial,
+		eSEControl_Strength,
+		eSEControl_MouseLight,
 		/// says where the settings are when all kinds are out together
 		eSEControl_Hint,
 		/// up to SECreatureSettings::s_iMaxTypes
@@ -170,7 +176,7 @@ LRESULT SEMainWindow::Handle( UINT _uiMessage, WPARAM _wParam, LPARAM _lParam )
 	case s_uiScreenMessage:
 		if ( m_Bugs.IsRunning() )
 		{
-			ShowState( _wParam != 0 ? nullptr : L"Waiting for the screen. The bugs come out when Windows lets the app draw on it." );
+			ShowState( _wParam != 0 ? nullptr : L"Waiting for the screen. It starts when Windows lets the app draw on it." );
 		}
 		return 0;
 	case s_uiToolMessage:
@@ -314,31 +320,49 @@ void SEMainWindow::CreateControls()
 	Hint.m_iId = eSEControl_Hint;
 	Hint.m_Area = { 110, 283, 420, 350 };
 	AddControl( &Hint );
-	AddSlider( eSEControl_Count, L"Number", 362 );
-	AddSlider( eSEControl_Size, L"Size", 392 );
-	AddSlider( eSEControl_Activity, L"Activity", 422 );
-	AddSlider( eSEControl_Habit, L"", 452 );
-	AddChoice( eSEControl_Colors, L"Colors", 488 );
+	AddSlider( eSEControl_Count, L"Number", 358 );
+	AddSlider( eSEControl_Size, L"Size", 386 );
+	AddSlider( eSEControl_Activity, L"Activity", 414 );
+	AddSlider( eSEControl_Habit, L"", 442 );
+	AddChoice( eSEControl_Colors, L"Colors", 472 );
 	Button.m_wszText = L"Pick color...";
 	Button.m_uiStyle = WS_TABSTOP;
 	Button.m_iId = eSEControl_PickColor;
-	Button.m_Area = { 330, 487, 420, 514 };
+	Button.m_Area = { 330, 471, 420, 498 };
 	AddControl( &Button );
-	AddChoice( eSEControl_Movement, L"Movement", 522 );
-	AddChoice( eSEControl_Mouse, L"Mouse", 556 );
-	const RECT Screenshots = { 20, 592, 420, 614 };
+	AddChoice( eSEControl_Movement, L"Movement", 502 );
+	AddChoice( eSEControl_Mouse, L"Mouse", 532 );
+	// its check box is the label
+	const RECT MaterialOn = { 20, 563, 108, 585 };
+	AddCheck( eSEControl_MaterialOn, L"Material", &MaterialOn );
+	SEControlDesc Material;
+	Material.m_wszType = L"COMBOBOX";
+	Material.m_uiStyle = WS_TABSTOP | WS_VSCROLL | CBS_DROPDOWNLIST;
+	Material.m_iId = eSEControl_Material;
+	Material.m_Area = { 110, 562, 230, 802 };
+	AddControl( &Material );
+	AddSlider( eSEControl_Strength, L"Strength", 562 );
+	// beside the choice
+	m_ControlAreas[ m_iControls - 3 ].left = 238;
+	m_ControlAreas[ m_iControls - 3 ].right = 292;
+	m_ControlAreas[ m_iControls - 2 ].left = 290;
+	m_ControlAreas[ m_iControls - 2 ].right = 380;
+	m_ControlAreas[ m_iControls - 1 ].left = 380;
+	const RECT MouseLight = { 300, 596, 420, 618 };
+	AddCheck( eSEControl_MouseLight, L"Light at mouse", &MouseLight );
+	const RECT Screenshots = { 20, 596, 292, 618 };
 	AddCheck( eSEControl_Screenshots, L"Show it in screenshots and recordings", &Screenshots );
-	const RECT SignIn = { 20, 618, 322, 640 };
+	const RECT SignIn = { 20, 622, 322, 644 };
 	AddCheck( eSEControl_SignIn, L"Start with Windows, with these settings", &SignIn );
 	Button.m_wszText = L"Quit";
 	Button.m_iId = eSEControl_Quit;
-	Button.m_Area = { 330, 614, 420, 641 };
+	Button.m_Area = { 330, 620, 420, 647 };
 	AddControl( &Button );
 	Button.m_wszText = L"Reset to defaults";
 	Button.m_iId = eSEControl_Defaults;
-	Button.m_Area = { 20, 648, 160, 678 };
+	Button.m_Area = { 20, 652, 160, 682 };
 	AddControl( &Button );
-	AddSlider( eSEControl_Volume, L"Sound", 650 );
+	AddSlider( eSEControl_Volume, L"Sound", 654 );
 	// beside the button
 	m_ControlAreas[ m_iControls - 3 ].left = 184;
 	m_ControlAreas[ m_iControls - 3 ].right = 232;
@@ -355,6 +379,7 @@ void SEMainWindow::CreateControls()
 		{ eSEControl_Activity, 0, 100 },
 		{ eSEControl_Habit, 0, 100 },
 		{ eSEControl_Volume, 0, 100 },
+		{ eSEControl_Strength, 0, 100 },
 	};
 	for ( const auto& Range : Ranges )
 	{
@@ -377,6 +402,10 @@ void SEMainWindow::CreateControls()
 		{ eSEControl_Mode, SECreatureTexts::Get( eSECreature_Rain )->m_wszName },
 		{ eSEControl_Mode, SECreatureTexts::Get( eSECreature_Cracks )->m_wszName },
 		{ eSEControl_Mode, L"All bugs together" },
+		{ eSEControl_Material, L"Brushed metal" },
+		{ eSEControl_Material, L"Wood" },
+		{ eSEControl_Material, L"Water" },
+		{ eSEControl_Material, L"Water and toys" },
 	};
 	for ( const auto& Choice : Choices )
 	{
@@ -495,6 +524,16 @@ void SEMainWindow::ShowSettings()
 	ShowMode();
 	CheckDlgButton( m_hWnd, eSEControl_Screenshots, m_Settings.m_bShowInScreenshots ? BST_CHECKED : BST_UNCHECKED );
 	SendDlgItemMessageW( m_hWnd, eSEControl_Volume, TBM_SETPOS, TRUE, m_Settings.m_iVolume );
+	SendDlgItemMessageW( m_hWnd, eSEControl_Material, CB_SETCURSEL, m_Settings.m_Material.m_iMaterial, 0 );
+	SendDlgItemMessageW( m_hWnd, eSEControl_Strength, TBM_SETPOS, TRUE, m_Settings.m_Material.m_iStrength );
+	CheckDlgButton( m_hWnd, eSEControl_MouseLight, m_Settings.m_Material.m_bMouseLight ? BST_CHECKED : BST_UNCHECKED );
+	const bool bMaterial = m_Settings.m_Material.m_bOn;
+	CheckDlgButton( m_hWnd, eSEControl_MaterialOn, bMaterial ? BST_CHECKED : BST_UNCHECKED );
+	EnableWindow( GetDlgItem( m_hWnd, eSEControl_Material ), bMaterial );
+	EnableWindow( GetDlgItem( m_hWnd, eSEControl_Strength ), bMaterial );
+	EnableWindow( GetDlgItem( m_hWnd, eSEControl_MouseLight ), bMaterial );
+	// the material is made from what the capture sees, so it must not see the material
+	EnableWindow( GetDlgItem( m_hWnd, eSEControl_Screenshots ), !bMaterial );
 	const SECreatureSettings* pCreature = GetCreature();
 	if ( pCreature != nullptr )
 	{
@@ -517,6 +556,10 @@ void SEMainWindow::ReadSettings()
 {
 	m_Settings.m_bShowInScreenshots = IsChecked( eSEControl_Screenshots );
 	m_Settings.m_iVolume = GetSlider( eSEControl_Volume );
+	m_Settings.m_Material.m_bOn = IsChecked( eSEControl_MaterialOn );
+	m_Settings.m_Material.m_iMaterial = GetChoice( eSEControl_Material );
+	m_Settings.m_Material.m_iStrength = GetSlider( eSEControl_Strength );
+	m_Settings.m_Material.m_bMouseLight = IsChecked( eSEControl_MouseLight );
 	SECreatureSettings* pCreature = GetCreature();
 	if ( pCreature != nullptr )
 	{
@@ -545,14 +588,36 @@ void SEMainWindow::ApplySettings()
 {
 	ShowValues();
 	SESettingsStore::Save( &m_Settings );
+	UpdateBugs();
+}
+
+void SEMainWindow::UpdateBugs()
+{
 	m_Bugs.SetSettings( &m_Settings );
+	if ( m_Settings.m_bBugs || m_Settings.m_Material.m_bOn )
+	{
+		m_Bugs.Start();
+	}
+	else
+	{
+		m_Bugs.Stop();
+	}
+}
+
+void SEMainWindow::SwitchMaterial()
+{
+	m_Settings.m_Material.m_bOn = !m_Settings.m_Material.m_bOn;
+	ShowSettings();
+	ApplySettings();
+	ShowState( nullptr );
 }
 
 void SEMainWindow::ShowValues()
 {
 	const SECreatureSettings* pCreature = GetCreature();
-	std::wstring Values[ 5 ];
+	std::wstring Values[ 6 ];
 	Values[ 4 ] = m_Settings.m_iVolume == 0 ? std::wstring( L"off" ) : std::to_wstring( m_Settings.m_iVolume );
+	Values[ 5 ] = std::to_wstring( m_Settings.m_Material.m_iStrength );
 	if ( pCreature != nullptr )
 	{
 		Values[ 0 ] = std::to_wstring( pCreature->m_iCount );
@@ -560,8 +625,8 @@ void SEMainWindow::ShowValues()
 		Values[ 2 ] = std::to_wstring( pCreature->m_iActivity );
 		Values[ 3 ] = pCreature->m_iHabit == 0 ? std::wstring( L"never" ) : std::to_wstring( pCreature->m_iHabit );
 	}
-	static constexpr int s_iSliders[ 5 ] = { eSEControl_Count, eSEControl_Size, eSEControl_Activity, eSEControl_Habit, eSEControl_Volume };
-	for ( int i = 0; i < 5; ++i )
+	static constexpr int s_iSliders[ 6 ] = { eSEControl_Count, eSEControl_Size, eSEControl_Activity, eSEControl_Habit, eSEControl_Volume, eSEControl_Strength };
+	for ( int i = 0; i < 6; ++i )
 	{
 		SetDlgItemTextW( m_hWnd, s_iSliders[ i ] + static_cast<int>( eSEControl_Values ), Values[ i ].c_str() );
 	}
@@ -579,8 +644,10 @@ void SEMainWindow::ResetToDefaults()
 	}
 	m_Settings.m_bShowInScreenshots = Defaults.m_bShowInScreenshots;
 	m_Settings.m_iVolume = Defaults.m_iVolume;
+	m_Settings.m_Material = Defaults.m_Material;
 	ShowSettings();
 	ApplySettings();
+	ShowState( nullptr );
 }
 
 void SEMainWindow::ChangeCount( int _iDirection )
@@ -606,18 +673,27 @@ void SEMainWindow::Command( int _iId, int _iNotification )
 	switch ( _iId )
 	{
 	case eSEControl_Toggle:
-		SetRunning( !m_Bugs.IsRunning() );
+		SetRunning( !m_Settings.m_bBugs );
 		break;
 	case eSEControl_Mode:
 	case eSEControl_Colors:
 	case eSEControl_Movement:
 	case eSEControl_Mouse:
+	case eSEControl_Material:
 		if ( _iNotification == CBN_SELCHANGE )
 		{
 			ReadSettings();
 		}
 		break;
+	case eSEControl_MaterialOn:
+		ReadSettings();
+		ShowState( nullptr );
+		break;
+	case eSEControl_SwitchMaterial:
+		SwitchMaterial();
+		break;
 	case eSEControl_Screenshots:
+	case eSEControl_MouseLight:
 		ReadSettings();
 		break;
 	case eSEControl_PickColor:
@@ -680,21 +756,15 @@ void SEMainWindow::PickColor()
 
 void SEMainWindow::SetRunning( bool _bRunning )
 {
-	if ( _bRunning )
-	{
-		m_Bugs.Start();
-	}
-	else
-	{
-		m_Bugs.Stop();
-	}
+	m_Settings.m_bBugs = _bRunning;
+	UpdateBugs();
 	SESettingsStore::SetRunning( _bRunning );
 	ShowState( nullptr );
 }
 
 void SEMainWindow::GrabTool( int _iTool )
 {
-	if ( !m_Bugs.IsRunning() )
+	if ( !m_Settings.m_bBugs )
 	{
 		SetRunning( true );
 	}
@@ -703,8 +773,9 @@ void SEMainWindow::GrabTool( int _iTool )
 
 void SEMainWindow::ShowState( const wchar_t* _wszDetail )
 {
-	const bool bRunning = m_Bugs.IsRunning();
-	const wchar_t* wszState = bRunning ? L"On. Closing this window keeps it going in the tray." : L"Off. Press Start to let it loose on your desktop. Closing this window leaves it in the tray.";
+	const bool bRunning = m_Settings.m_bBugs;
+	const wchar_t* wszOff = m_Settings.m_Material.m_bOn ? L"The bugs are off, the material is on. Closing this window keeps it on; untick Material to take it away." : L"Off. Press Start to let it loose on your desktop. Closing this window leaves it in the tray.";
+	const wchar_t* wszState = bRunning ? L"On. Closing this window keeps it going in the tray." : wszOff;
 	SetDlgItemTextW( m_hWnd, eSEControl_Status, _wszDetail != nullptr ? _wszDetail : wszState );
 	SetDlgItemTextW( m_hWnd, eSEControl_Toggle, bRunning ? L"Stop" : L"Start" );
 	InvalidateRect( GetDlgItem( m_hWnd, eSEControl_Status ), nullptr, TRUE );
@@ -825,7 +896,8 @@ void SEMainWindow::ShowTrayMenu()
 	AppendMenuW( hMenu, MF_STRING | MF_GRAYED, 0, s_wszTitleAndVersion );
 	AppendMenuW( hMenu, MF_SEPARATOR, 0, nullptr );
 	AppendMenuW( hMenu, MF_STRING, eSEControl_Open, L"Open" );
-	AppendMenuW( hMenu, MF_STRING, eSEControl_Toggle, m_Bugs.IsRunning() ? L"Stop" : L"Start" );
+	AppendMenuW( hMenu, MF_STRING, eSEControl_Toggle, m_Settings.m_bBugs ? L"Stop the bugs" : L"Start the bugs" );
+	AppendMenuW( hMenu, MF_STRING | ( m_Settings.m_Material.m_bOn ? MF_CHECKED : MF_UNCHECKED ), eSEControl_SwitchMaterial, L"Material on the desktop" );
 	AppendMenuW( hMenu, MF_STRING, eSEControl_Hammer, L"Grab the hammer (Esc puts it away)" );
 	AppendMenuW( hMenu, MF_STRING, eSEControl_Drill, L"Grab the drill (Esc puts it away)" );
 	AppendMenuW( hMenu, MF_STRING, eSEControl_Racket, L"Grab the fly racket (Esc puts it away)" );
