@@ -79,6 +79,52 @@ void SEBugs::UpdateTool( const SEModeContext* _pContext )
 	m_pToolbox->Update( _pContext, &Input );
 }
 
+void SEBugs::UpdatePool( const SEBugsSettings* _pSettings, float _fDeltaTime )
+{
+	if ( !_pSettings->m_Material.IsWater() )
+	{
+		m_Desktop.SetWater( nullptr, nullptr );
+		m_pPool.reset();
+		return;
+	}
+	if ( m_pPool == nullptr )
+	{
+		m_pPool = std::make_unique<SEPool>();
+		m_pPool->Initialize( SEBugsTools::GetSeed() );
+	}
+	SEUpdatePoolDesc Update;
+	Update.m_iWidth = m_Desktop.GetCanvas()->GetWidth();
+	Update.m_iHeight = m_Desktop.GetCanvas()->GetHeight();
+	Update.m_fDpiScale = m_Desktop.GetDpiScale();
+	Update.m_fDeltaTime = _fDeltaTime;
+	Update.m_vCursor = m_Desktop.GetCursor();
+	Update.m_bButtonDown = SEDesktop::IsButtonDown();
+	Update.m_bToys = _pSettings->m_Material.m_iMaterial == eSEDesktopMaterial_WaterToys;
+	Update.m_ActiveWindow = m_Desktop.GetActiveWindow();
+	if ( m_pPool->Update( &Update ) )
+	{
+		const SEPlaySoundDesc Sound = { .m_iSound = eSESound_Drip, .m_fVolume = 0.5f, .m_fPitch = 0.9f, .m_fPan = 2.0f * Update.m_vCursor.x / Update.m_iWidth - 1.0f };
+		m_pSounds->Play( &Sound );
+	}
+	m_Desktop.SetWater( m_pPool->GetWater(), m_pPool->GetPoses() );
+}
+
+void SEBugs::ClearDesktop()
+{
+	m_bBugs = false;
+	m_pMode.reset();
+	m_iMode = -1;
+	m_pToolbox = std::make_unique<SEToolbox>();
+	m_pToolbox->Initialize( SEBugsTools::GetSeed() );
+	m_iWantedTool = eSETool_Count;
+	m_Desktop.SetGrabbing( false );
+	if ( m_iTool != eSETool_None )
+	{
+		m_iTool = eSETool_None;
+		m_fnToolTaken( eSETool_None );
+	}
+}
+
 void SEBugs::ThreadMain()
 {
 	m_pToolbox = std::make_unique<SEToolbox>();
@@ -97,6 +143,8 @@ void SEBugs::ThreadMain()
 	m_iMode = -1;
 	m_pSounds.reset();
 	m_pToolbox.reset();
+	m_Desktop.SetWater( nullptr, nullptr );
+	m_pPool.reset();
 	m_iWantedTool = eSETool_Count;
 	if ( m_iTool != eSETool_None )
 	{
@@ -149,17 +197,36 @@ void SEBugs::RunFrames()
 			bShownInScreenshots = Settings.m_bShowInScreenshots;
 			m_Desktop.SetRecordable( bShownInScreenshots );
 		}
-		if ( Settings.m_iMode != m_iMode )
+		if ( !Settings.m_bBugs && m_bBugs )
+		{
+			ClearDesktop();
+		}
+		m_bBugs = Settings.m_bBugs;
+		if ( m_bBugs && Settings.m_iMode != m_iMode )
 		{
 			m_iMode = Settings.m_iMode;
 			m_pMode = SETogether::MakeMode( m_iMode, SEBugsTools::GetSeed() );
 		}
+
+		m_Desktop.SetMaterial( &Settings.m_Material );
 
 		const std::chrono::steady_clock::time_point Now = std::chrono::steady_clock::now();
 		const float fDelta = std::chrono::duration<float>( Now - Previous ).count();
 		Previous = Now;
 
 		m_Desktop.BeginFrame();
+		if ( !m_bBugs )
+		{
+			// blood and cracks stay on the canvas until it hears that they are gone
+			const std::vector<const SECanvas*> NoLayers;
+			m_Desktop.GetCanvas()->ShowLayers( &NoLayers );
+			UpdatePool( &Settings, (std::min)( fDelta, 0.05f ) );
+			// also lets what is still to be heard die away
+			m_pSounds->SetVolume( Settings.m_iVolume );
+			m_pSounds->Update( (std::min)( fDelta, 0.05f ) );
+			bOpen = m_Desktop.EndFrame();
+			continue;
+		}
 		SECanvas* pCanvas = m_Desktop.GetCanvas();
 		SEModeContext Context;
 		Context.m_pAllSettings = &Settings;
@@ -177,6 +244,7 @@ void SEBugs::RunFrames()
 		m_pSounds->SetVolume( Settings.m_iVolume );
 		Context.m_pHunt = m_pToolbox->GetHunt();
 		UpdateTool( &Context );
+		UpdatePool( &Settings, Context.m_fDeltaTime );
 		m_pMode->Update( &Context );
 		m_pToolbox->DoDamage( &Context );
 		m_pSounds->Update( Context.m_fDeltaTime );

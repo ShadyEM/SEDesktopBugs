@@ -47,6 +47,7 @@ add_library( SEDesktopBugsShared STATIC
 	${SE_ROOT}/source/Desktop/SEDesktopPixels.cpp
 	${SE_ROOT}/source/Desktop/SEFilm.cpp
 	${SE_ROOT}/source/Desktop/SESolid.cpp
+	${SE_ROOT}/source/Desktop/SEWater.cpp
 	${SE_ROOT}/source/Sound/SESoundMaker.cpp
 	${SE_ROOT}/source/Sound/SESoundMixer.cpp
 )

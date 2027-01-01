@@ -36,9 +36,6 @@ class SESolid
 public:
 	void Add( const SEAddSolidDesc* _pDesc );
 
-private:
-	friend class SESolidPainter;
-
 	struct SEVertex
 	{
 		SEVec3 m_vPosition;
@@ -46,6 +43,20 @@ private:
 		byte m_uiMaterial = 0;
 		bool m_bTurns = false;
 	};
+
+	const std::vector<SEVertex>* GetVertices() const
+	{
+		return &m_Vertices;
+	}
+
+	/// three for each triangle
+	const std::vector<int>* GetIndices() const
+	{
+		return &m_Indices;
+	}
+
+private:
+	friend class SESolidPainter;
 
 	void AddTriangle( int _iA, int _iB, int _iC );
 	void AddEnd( int _iFirst, int _iSides, const SEVec3* _pCenter, const SEVec3* _pOut );

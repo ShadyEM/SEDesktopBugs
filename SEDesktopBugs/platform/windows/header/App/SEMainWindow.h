@@ -26,7 +26,7 @@ public:
 
 private:
 	static constexpr int s_iWidth = 440;
-	static constexpr int s_iHeight = 690;
+	static constexpr int s_iHeight = 694;
 	static constexpr int s_iMaxControls = 64;
 
 	static LRESULT CALLBACK Procedure( HWND _hWnd, UINT _uiMessage, WPARAM _wParam, LPARAM _lParam );
@@ -55,7 +55,11 @@ private:
 	void ChangeCount( int _iDirection );
 	void Command( int _iId, int _iNotification );
 	void PickColor();
+	/// lets the bugs out or takes them in; the material stays as it is
 	void SetRunning( bool _bRunning );
+	void SwitchMaterial();
+	/// draws on the desktop only while there is something to draw
+	void UpdateBugs();
 	/// an eSETool
 	void GrabTool( int _iTool );
 	void ShowState( const wchar_t* _wszDetail );

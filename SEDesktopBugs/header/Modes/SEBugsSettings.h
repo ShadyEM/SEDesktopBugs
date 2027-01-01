@@ -117,13 +117,44 @@ struct SECreatureSettings
 	int m_iMouse = eSEMouse_RunAway;
 };
 
+enum eSEDesktopMaterial : int
+{
+	eSEDesktopMaterial_BrushedMetal,
+	eSEDesktopMaterial_Wood,
+	eSEDesktopMaterial_Water,
+	/// water with things that float on it
+	eSEDesktopMaterial_WaterToys,
+	eSEDesktopMaterial_Count
+};
+
+/// What the desktop looks as if it were made of. Only on Windows so far.
+struct SEMaterialSettings
+{
+	/// with or without the bugs
+	bool m_bOn = false;
+	/// an eSEDesktopMaterial
+	int m_iMaterial = eSEDesktopMaterial_BrushedMetal;
+	/// percent
+	int m_iStrength = 80;
+	/// a lamp that goes where the mouse goes
+	bool m_bMouseLight = true;
+
+	bool IsWater() const
+	{
+		return m_bOn && ( m_iMaterial == eSEDesktopMaterial_Water || m_iMaterial == eSEDesktopMaterial_WaterToys );
+	}
+};
+
 struct SEBugsSettings
 {
+	/// false when only the material is there; not saved with the rest
+	bool m_bBugs = true;
 	/// an eSECreature or an eSEBugsMode
 	int m_iMode = eSECreature_Ants;
 	bool m_bShowInScreenshots = false;
 	/// percent; 0 is off
 	int m_iVolume = 60;
+	SEMaterialSettings m_Material;
 	SECreatureSettings m_Creatures[ eSECreature_Count ] = {
 		{},
 		{ .m_iCount = 4, .m_iHabit = 40, .m_iTypes = 0xF },

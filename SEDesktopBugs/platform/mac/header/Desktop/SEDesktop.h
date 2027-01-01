@@ -6,6 +6,9 @@
 #include <Desktop/SECanvas.h>
 #include <Desktop/SEDesktopCapture.h>
 #include <Desktop/SEMouseInput.h>
+#include <Desktop/SEWater.h>
+#include <Modes/SEBugsSettings.h>
+#include <Modes/SEToyShapes.h>
 
 /// The main display as pixels: read what is on it through GetCapture, draw over it through GetCanvas.
 /// Belongs to the bugs' thread. What macOS only allows on the main thread is handed over to it, so that one has to
@@ -26,6 +29,16 @@ public:
 
 	/// shown in screenshots and recordings, where macOS leaves that to us; our own capture never sees it
 	void SetRecordable( bool _bRecordable );
+	/// does nothing: materials are only on Windows so far
+	void SetMaterial( const SEMaterialSettings* )
+	{
+	}
+
+	/// the same
+	void SetWater( const SEWater*, const std::vector<SEToyPose>* )
+	{
+	}
+
 	/// mouse position in canvas pixels
 	SEVec2 GetCursor() const;
 	/// the left one, wherever the click goes

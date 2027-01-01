@@ -40,9 +40,17 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <FloatingPointModel>Fast</FloatingPointModel>
-      <AdditionalIncludeDirectories>$(ProjectDir)platform\windows\header;$(ProjectDir)header;$(ProjectDir)data;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)platform\windows\header;$(ProjectDir)header;$(ProjectDir)data;$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
+    <FxCompile>
+      <ShaderModel>5.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <VariableName>g_%(Filename)</VariableName>
+      <HeaderFileOutput>$(IntDir)%(Filename).h</HeaderFileOutput>
+      <ObjectFileOutput />
+      <TreatWarningAsError>true</TreatWarningAsError>
+    </FxCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -84,10 +92,13 @@
     <ClInclude Include="platform\windows\header\Desktop\SEDesktop.h" />
     <ClInclude Include="platform\windows\header\Desktop\SEDesktopCapture.h" />
     <ClInclude Include="header\Desktop\SEDesktopPixels.h" />
+    <ClInclude Include="platform\windows\header\Desktop\SEMaterialPass.h" />
+    <ClInclude Include="platform\windows\header\Desktop\SEToyPass.h" />
     <ClInclude Include="header\Desktop\SEFilm.h" />
     <ClInclude Include="header\Desktop\SEMouseInput.h" />
     <ClInclude Include="header\Desktop\SEShading.h" />
     <ClInclude Include="header\Desktop\SESolid.h" />
+    <ClInclude Include="header\Desktop\SEWater.h" />
     <ClInclude Include="header\Modes\SEAnt.h" />
     <ClInclude Include="header\Modes\SEAntColony.h" />
     <ClInclude Include="header\Modes\SEAntSpecies.h" />
@@ -107,10 +118,12 @@
     <ClInclude Include="header\Modes\SELegs.h" />
     <ClInclude Include="header\Modes\SELiquid.h" />
     <ClInclude Include="header\Modes\SEMode.h" />
+    <ClInclude Include="header\Modes\SEPool.h" />
     <ClInclude Include="header\Modes\SESpider.h" />
     <ClInclude Include="header\Modes\SESpiderSpecies.h" />
     <ClInclude Include="header\Modes\SETogether.h" />
     <ClInclude Include="header\Modes\SEToolShapes.h" />
+    <ClInclude Include="header\Modes\SEToyShapes.h" />
     <ClInclude Include="header\Modes\SEToolbox.h" />
     <ClInclude Include="header\Modes\SEWing.h" />
     <ClInclude Include="header\Sound\SEPlaySoundDesc.h" />
@@ -131,8 +144,11 @@
     <ClCompile Include="platform\windows\source\Desktop\SEDesktop.cpp" />
     <ClCompile Include="platform\windows\source\Desktop\SEDesktopCapture.cpp" />
     <ClCompile Include="source\Desktop\SEDesktopPixels.cpp" />
+    <ClCompile Include="platform\windows\source\Desktop\SEMaterialPass.cpp" />
+    <ClCompile Include="platform\windows\source\Desktop\SEToyPass.cpp" />
     <ClCompile Include="source\Desktop\SEFilm.cpp" />
     <ClCompile Include="source\Desktop\SESolid.cpp" />
+    <ClCompile Include="source\Desktop\SEWater.cpp" />
     <ClCompile Include="platform\windows\source\Main.cpp" />
     <ClCompile Include="source\Modes\SEAnt.cpp" />
     <ClCompile Include="source\Modes\SEAntColony.cpp" />
@@ -148,14 +164,43 @@
     <ClCompile Include="source\Modes\SEFlySwarm.cpp" />
     <ClCompile Include="source\Modes\SELegs.cpp" />
     <ClCompile Include="source\Modes\SELiquid.cpp" />
+    <ClCompile Include="source\Modes\SEPool.cpp" />
     <ClCompile Include="source\Modes\SESpider.cpp" />
     <ClCompile Include="source\Modes\SESpiderSpecies.cpp" />
     <ClCompile Include="source\Modes\SETogether.cpp" />
     <ClCompile Include="source\Modes\SEToolShapes.cpp" />
+    <ClCompile Include="source\Modes\SEToyShapes.cpp" />
     <ClCompile Include="source\Modes\SEToolbox.cpp" />
     <ClCompile Include="source\Modes\SEWing.cpp" />
     <ClCompile Include="source\Sound\SESoundMaker.cpp" />
     <ClCompile Include="platform\windows\source\Sound\SESounds.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="platform\windows\shader\SEMaterialPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEMaterialVS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEToyPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEToyShadowPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEToyTilePS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEToyTileVS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEToyVS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="platform\windows\shader\SEToy.hlsli" />
+    <None Include="platform\windows\shader\SENoise.hlsli" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="data\SEDesktopBugs.rc" />

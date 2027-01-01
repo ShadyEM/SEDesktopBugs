@@ -7,6 +7,7 @@
 #include <thread>
 #include <Desktop/SEDesktop.h>
 #include <Modes/SEMode.h>
+#include <Modes/SEPool.h>
 #include <Modes/SEToolbox.h>
 #include <Sound/SESounds.h>
 
@@ -35,6 +36,10 @@ private:
 	void ThreadMain();
 	bool OpenDesktop();
 	void RunFrames();
+	/// only while the material is water
+	void UpdatePool( const SEBugsSettings* _pSettings, float _fDeltaTime );
+	/// takes the bugs, the tool and all damage off the desktop
+	void ClearDesktop();
 	void UpdateTool( const SEModeContext* _pContext );
 
 	std::function<void( bool )> m_fnOnScreen;
@@ -51,6 +56,9 @@ private:
 	std::unique_ptr<SEMode> m_pMode;
 	std::unique_ptr<SESounds> m_pSounds;
 	std::unique_ptr<SEToolbox> m_pToolbox;
+	std::unique_ptr<SEPool> m_pPool;
+	/// something may be out
+	bool m_bBugs = false;
 	int m_iTool = eSETool_None;
 	int m_iMode = -1;
 };

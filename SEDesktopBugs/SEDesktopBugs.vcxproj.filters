@@ -7,6 +7,7 @@
     <Filter Include="header\Core" />
     <Filter Include="header\Desktop" />
     <Filter Include="header\Modes" />
+    <Filter Include="platform\windows\shader" />
     <Filter Include="source" />
     <Filter Include="source\App" />
     <Filter Include="source\Desktop" />
@@ -70,6 +71,12 @@
     <ClInclude Include="platform\windows\header\Desktop\SEDesktopCapture.h">
       <Filter>platform\windows\header\Desktop</Filter>
     </ClInclude>
+    <ClInclude Include="platform\windows\header\Desktop\SEMaterialPass.h">
+      <Filter>platform\windows\header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\windows\header\Desktop\SEToyPass.h">
+      <Filter>platform\windows\header\Desktop</Filter>
+    </ClInclude>
     <ClInclude Include="header\Desktop\SEDesktopPixels.h">
       <Filter>header\Desktop</Filter>
     </ClInclude>
@@ -80,6 +87,9 @@
       <Filter>header\Desktop</Filter>
     </ClInclude>
     <ClInclude Include="header\Desktop\SEShading.h">
+      <Filter>header\Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Desktop\SEWater.h">
       <Filter>header\Desktop</Filter>
     </ClInclude>
     <ClInclude Include="header\Desktop\SESolid.h">
@@ -139,6 +149,9 @@
     <ClInclude Include="header\Modes\SELiquid.h">
       <Filter>header\Modes</Filter>
     </ClInclude>
+    <ClInclude Include="header\Modes\SEPool.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
     <ClInclude Include="header\Modes\SEMode.h">
       <Filter>header\Modes</Filter>
     </ClInclude>
@@ -149,6 +162,9 @@
       <Filter>header\Modes</Filter>
     </ClInclude>
     <ClInclude Include="header\Modes\SETogether.h">
+      <Filter>header\Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="header\Modes\SEToyShapes.h">
       <Filter>header\Modes</Filter>
     </ClInclude>
     <ClInclude Include="header\Modes\SEToolShapes.h">
@@ -207,10 +223,19 @@
     <ClCompile Include="platform\windows\source\Desktop\SEDesktopCapture.cpp">
       <Filter>platform\windows\source\Desktop</Filter>
     </ClCompile>
+    <ClCompile Include="platform\windows\source\Desktop\SEMaterialPass.cpp">
+      <Filter>platform\windows\source\Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\windows\source\Desktop\SEToyPass.cpp">
+      <Filter>platform\windows\source\Desktop</Filter>
+    </ClCompile>
     <ClCompile Include="source\Desktop\SEDesktopPixels.cpp">
       <Filter>source\Desktop</Filter>
     </ClCompile>
     <ClCompile Include="source\Desktop\SEFilm.cpp">
+      <Filter>source\Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Desktop\SEWater.cpp">
       <Filter>source\Desktop</Filter>
     </ClCompile>
     <ClCompile Include="source\Desktop\SESolid.cpp">
@@ -258,6 +283,9 @@
     <ClCompile Include="source\Modes\SELegs.cpp">
       <Filter>source\Modes</Filter>
     </ClCompile>
+    <ClCompile Include="source\Modes\SEPool.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
     <ClCompile Include="source\Modes\SELiquid.cpp">
       <Filter>source\Modes</Filter>
     </ClCompile>
@@ -268,6 +296,9 @@
       <Filter>source\Modes</Filter>
     </ClCompile>
     <ClCompile Include="source\Modes\SETogether.cpp">
+      <Filter>source\Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Modes\SEToyShapes.cpp">
       <Filter>source\Modes</Filter>
     </ClCompile>
     <ClCompile Include="source\Modes\SEToolShapes.cpp">
@@ -295,5 +326,34 @@
     <Image Include="data\SEDesktopBugs.ico">
       <Filter>data</Filter>
     </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="platform\windows\shader\SEMaterialPS.hlsl">
+      <Filter>platform\windows\shader</Filter>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEMaterialVS.hlsl">
+      <Filter>platform\windows\shader</Filter>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEToyPS.hlsl">
+      <Filter>platform\windows\shader</Filter>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEToyShadowPS.hlsl">
+      <Filter>platform\windows\shader</Filter>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEToyTilePS.hlsl">
+      <Filter>platform\windows\shader</Filter>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEToyTileVS.hlsl">
+      <Filter>platform\windows\shader</Filter>
+    </FxCompile>
+    <FxCompile Include="platform\windows\shader\SEToyVS.hlsl">
+      <Filter>platform\windows\shader</Filter>
+    </FxCompile>
+    <None Include="platform\windows\shader\SEToy.hlsli">
+      <Filter>platform\windows\shader</Filter>
+    </None>
+    <None Include="platform\windows\shader\SENoise.hlsli">
+      <Filter>platform\windows\shader</Filter>
+    </None>
   </ItemGroup>
 </Project>

@@ -27,6 +27,11 @@ hold the button to keep going or to run the drill. The racket is electric: click
 sweep. It fries every bug it touches and leaves the desktop whole. The wheel changes tools; the right button or
 Esc puts them away, and then the desktop mends. While you hold a tool, clicks do not reach your windows.
 
+On Windows the desktop itself can turn into something else too, with the bugs or without them. Tick **Material** and pick
+**brushed metal** or **wood**, with everything on the screen cut into it, or **water**, where the mouse leaves ripples
+and a click makes a splash. **Water and toys** has a duck, a ball, a ring and a buoy floating on it, which bob and drift with the waves. You
+keep working in it as usual: it is all still live.
+
 Everything makes a noise. The Sound slider sets how loud, and 0 turns it off.
 
 ## Download
@@ -51,6 +56,7 @@ tray icon's menu. It can start with the system, in the tray and as you left it. 
 without the window.
 
 It is all left out of screenshots and recordings unless you turn that on in the settings. On Linux it always shows in them.
+With a material on it never does: the material is made from a picture of the screen, which must not show the material.
 
 ## Building
 
@@ -77,6 +83,9 @@ window, where settings are kept, and the way to the speakers.
   hit to the bugs, and the dead back.
 - `Sound/SESoundMaker` works every sound out from noise and sine waves at the start, so there are no
   sound files. `Sound/SESounds` plays them with XAudio2.
+- `Desktop/SEMaterialPass` ( Windows only ) draws the live desktop again on the graphics card as metal, wood or water, and puts the
+  canvas on top. `Desktop/SEWater` works the waves out, `Modes/SEPool` lets the mouse and the toys make them, and
+  `Desktop/SEToyPass` draws the toys.
 - `App/SEBugs` runs the mode on its own thread; `App/SEMainWindow` is the window and tray icon.
 
 On Windows the settings are in `HKEY_CURRENT_USER\Software\SEDesktopBugs`.

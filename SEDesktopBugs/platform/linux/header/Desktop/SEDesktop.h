@@ -6,6 +6,9 @@
 #include <Desktop/SECanvas.h>
 #include <Desktop/SEDesktopCapture.h>
 #include <Desktop/SEMouseInput.h>
+#include <Desktop/SEWater.h>
+#include <Modes/SEBugsSettings.h>
+#include <Modes/SEToyShapes.h>
 
 /// The primary monitor as pixels: read what is on it through GetCapture, draw over it through GetCanvas.
 /// Belongs to the bugs' thread, which has its own connection to the X server.
@@ -25,6 +28,16 @@ public:
 
 	/// does nothing: X11 shows every window in screenshots
 	void SetRecordable( bool _bRecordable );
+	/// does nothing: materials are only on Windows so far
+	void SetMaterial( const SEMaterialSettings* )
+	{
+	}
+
+	/// the same
+	void SetWater( const SEWater*, const std::vector<SEToyPose>* )
+	{
+	}
+
 	/// mouse position in canvas pixels
 	SEVec2 GetCursor() const;
 	/// the left one, wherever the click goes; as of the last BeginFrame
